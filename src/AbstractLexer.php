@@ -137,6 +137,7 @@ abstract class AbstractLexer
     public function resetPosition(int $position = 0)
     {
         $this->position = $this->findTokenIndexAtOrAfterOffset($position);
+        $this->resetPeek();
     }
 
     /**
