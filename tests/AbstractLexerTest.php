@@ -68,6 +68,18 @@ class AbstractLexerTest extends TestCase
         $this->assertEquals($expectedTokens[0], $this->concreteLexer->peek());
     }
 
+    public function testResetPositionClearsPendingPeek(): void
+    {
+        $this->concreteLexer->setInput('price=10');
+        $this->assertEquals(new Token('price', 'string', 0), $this->concreteLexer->peek());
+
+        $this->concreteLexer->resetPosition(5);
+
+        $this->assertEquals(new Token('=', 'operator', 5), $this->concreteLexer->peek());
+        $this->assertTrue($this->concreteLexer->moveNext());
+        $this->assertEquals(new Token('=', 'operator', 5), $this->concreteLexer->lookahead);
+    }
+
     public function testResetPosition(): void
     {
         $expectedTokens = [
