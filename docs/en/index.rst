@@ -41,8 +41,8 @@ each token in the string. The low level API of the lexer is pretty simple:
 - ``resetPosition($position = 0)`` - Resets the lexer position on the input to the given position.
 - ``isNextToken($token)`` - Checks whether a given token matches the current lookahead.
 - ``isNextTokenAny(array $tokens)`` - Checks whether any of the given tokens matches the current lookahead.
-- ``moveNext()`` - Moves to the next token in the input string.
-- ``skipUntil($type)`` - Tells the lexer to skip input tokens until it sees a token with the given value.
-- ``isA($value, $token)`` - Checks if given value is identical to the given token.
-- ``peek()`` - Moves the lookahead token forward.
-- ``glimpse()`` - Peeks at the next token, returns it and immediately resets the peek.
+- ``moveNext()`` - Advances the lookahead by one token and resets the peek pointer. Returns ``false`` at the end of the input.
+- ``skipUntil($type)`` - Advances until the lookahead has the requested type or the input ends.
+- ``isA($value, $token)`` - Checks whether ``getType($value)`` returns the token type ``$token``.
+- ``peek()`` - Returns the next token without changing the lookahead. Repeated calls advance the peek pointer and return ``null`` when no tokens remain.
+- ``glimpse()`` - Returns the result of ``peek()`` and then resets the peek pointer.
