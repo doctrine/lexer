@@ -9,6 +9,7 @@ use UnitEnum;
 
 use function count;
 use function implode;
+use function in_array;
 use function intdiv;
 use function preg_split;
 use function sprintf;
@@ -230,7 +231,7 @@ abstract class AbstractLexer
      */
     public function isNextTokenAny(array $types)
     {
-        return $this->lookahead !== null && $this->lookahead->isA(...$types);
+        return $this->lookahead !== null && in_array($this->lookahead->type, $types, true);
     }
 
     /**
