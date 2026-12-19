@@ -503,6 +503,18 @@ class AbstractLexerTest extends TestCase
         }
     }
 
+    public function testIsNextTokenAnyWithEnumTypes(): void
+    {
+        $lexer = new EnumLexer();
+        $lexer->setInput('123');
+        self::assertFalse($lexer->isNextTokenAny([TokenType::INT]));
+
+        $lexer->moveNext();
+        self::assertFalse($lexer->isNextTokenAny([]));
+        self::assertFalse($lexer->isNextTokenAny([TokenType::STRING, TokenType::OPERATOR]));
+        self::assertTrue($lexer->isNextTokenAny([TokenType::STRING, TokenType::INT]));
+    }
+
     public function testGetLiteral(): void
     {
         $this->assertSame('Doctrine\Tests\Common\Lexer\ConcreteLexer::INT', $this->concreteLexer->getLiteral('int'));
